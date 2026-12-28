@@ -1,0 +1,10 @@
+# What build.sh produces
+/dist/
+
+# The game is not ours to publish: never commit it or anything taken from it
+*.apk
+*.so
+*.zip
+
+*.log
+__pycache__/
