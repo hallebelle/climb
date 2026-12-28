@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      # "bash build.sh" also works if the executable bit was lost on upload.
+      - name: Build (without the game)
+        run: bash build.sh --no-apk
+
+      # Uploaded as folders, so the download is not a ZIP inside a ZIP.
+      - name: Unpack the package
+        run: unzip -q dist/HillClimbRacing-MiyooMini-noAPK.zip -d dist/sdcard
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: HillClimbRacing-MiyooMini
+          path: dist/sdcard
+          if-no-files-found: error
